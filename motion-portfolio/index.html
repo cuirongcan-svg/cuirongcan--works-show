@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motion Portfolio | 动效作品集</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --ink: #0b0b0d;
+      --muted: #6e6e73;
+      --line: #d9d9de;
+      --soft: #ececf0;
+      --radius: 8px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 30;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      background: rgba(245, 245, 247, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .nav {
+      max-width: var(--max);
+      height: 52px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .brand {
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      transition: color 180ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    .hero {
+      min-height: 94vh;
+      padding: 126px 24px 44px;
+      display: grid;
+      align-items: end;
+    }
+
+    .hero-inner,
+    .section-inner {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    h1 {
+      max-width: 980px;
+      margin: 0;
+      font-size: clamp(54px, 9vw, 118px);
+      line-height: 0.96;
+      letter-spacing: 0;
+      font-weight: 730;
+    }
+
+    .hero-copy {
+      max-width: 720px;
+      margin: 32px 0 0;
+      color: #3f3f46;
+      font-size: clamp(19px, 2.2vw, 28px);
+      line-height: 1.24;
+      font-weight: 520;
+    }
+
+    .hero-meta {
+      margin-top: 72px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .meta-item {
+      min-height: 92px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--line);
+    }
+
+    .meta-item:last-child {
+      border-right: 0;
+    }
+
+    .meta-label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .meta-value {
+      font-size: 16px;
+      font-weight: 620;
+    }
+
+    .showreel-band {
+      background: #050505;
+      color: #fff;
+      padding: 76px 24px;
+    }
+
+    .showreel {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(280px, 0.68fr);
+      gap: 34px;
+      align-items: stretch;
+    }
+
+    .reel-frame {
+      position: relative;
+      min-height: 520px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+      background:
+        radial-gradient(circle at 24% 26%, rgba(255, 255, 255, 0.16), transparent 22%),
+        linear-gradient(135deg, #111 0%, #1b1b1d 46%, #030303 100%);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .reel-frame::before,
+    .reel-frame::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 50%;
+      animation: orbit 12s linear infinite;
+    }
+
+    .reel-frame::before {
+      width: 360px;
+      height: 360px;
+      left: 12%;
+      top: 12%;
+    }
+
+    .reel-frame::after {
+      width: 540px;
+      height: 540px;
+      right: -13%;
+      bottom: -22%;
+      animation-duration: 18s;
+      animation-direction: reverse;
+    }
+
+    @keyframes orbit {
+      from { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.06); }
+      to { transform: rotate(360deg) scale(1); }
+    }
+
+    .play-button {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: 86px;
+      height: 86px;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .play-button span {
+      width: 0;
+      height: 0;
+      border-top: 11px solid transparent;
+      border-bottom: 11px solid transparent;
+      border-left: 17px solid #fff;
+      margin-left: 5px;
+    }
+
+    .reel-caption {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 26px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 13px;
+    }
+
+    .reel-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 6px 0;
+    }
+
+    .section-kicker {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .showreel-band .section-kicker {
+      color: rgba(255, 255, 255, 0.58);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(36px, 5.2vw, 72px);
+      line-height: 1;
+      letter-spacing: 0;
+      font-weight: 720;
+    }
+
+    .showreel-band h2 {
+      color: #fff;
+    }
+
+    .body-large {
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.38;
+      margin: 24px 0 0;
+    }
+
+    .showreel-band .body-large {
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .reel-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .stat {
+      min-height: 102px;
+      padding: 18px;
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .stat strong {
+      display: block;
+      color: #fff;
+      font-size: 28px;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .stat span {
+      color: rgba(255, 255, 255, 0.58);
+      font-size: 12px;
+    }
+
+    .section {
+      padding: 112px 24px;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(280px, 0.52fr);
+      gap: 64px;
+      align-items: end;
+      margin-bottom: 44px;
+    }
+
+    .section-head .body-large {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .work-card {
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 0, 0, 0.14);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.08);
+    }
+
+    .thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #0b0b0d;
+      overflow: hidden;
+    }
+
+    .thumb::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--thumb-pattern);
+      opacity: 0.9;
+      transform: scale(1.02);
+      transition: transform 600ms ease;
+    }
+
+    .work-card:hover .thumb::before {
+      transform: scale(1.08);
+    }
+
+    .thumb::after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+    }
+
+    .thumb-meta {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 12px;
+      z-index: 1;
+    }
+
+    .project-body {
+      padding: 24px;
+    }
+
+    .project-topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+
+    .project-title {
+      margin: 0;
+      font-size: 25px;
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .project-desc {
+      min-height: 66px;
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.46;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .tag {
+      min-height: 28px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #414148;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .about {
+      background: #fff;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .about-grid {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 0.86fr) minmax(300px, 0.64fr);
+      gap: 74px;
+      align-items: start;
+    }
+
+    .about-copy {
+      margin: 0;
+      font-size: clamp(30px, 4.1vw, 54px);
+      line-height: 1.08;
+      font-weight: 690;
+      letter-spacing: 0;
+    }
+
+    .capabilities {
+      display: grid;
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .capability {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 18px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .capability span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .capability strong {
+      font-size: 18px;
+      line-height: 1.3;
+    }
+
+    .contact {
+      padding: 92px 24px;
+      background: #050505;
+      color: #fff;
+    }
+
+    .contact-inner {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 32px;
+      align-items: end;
+    }
+
+    .contact h2 {
+      max-width: 760px;
+      color: #fff;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill-link {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      color: #fff;
+      font-size: 14px;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .pill-link:hover {
+      background: #fff;
+      color: #050505;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 680ms ease, transform 680ms ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav {
+        padding: 0 18px;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .hero {
+        min-height: 88vh;
+        padding: 104px 18px 34px;
+      }
+
+      .hero-meta,
+      .showreel,
+      .section-head,
+      .work-grid,
+      .about-grid,
+      .contact-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-meta {
+        margin-top: 46px;
+      }
+
+      .meta-item {
+        min-height: 78px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .meta-item:last-child {
+        border-bottom: 0;
+      }
+
+      .showreel-band,
+      .section {
+        padding: 72px 18px;
+      }
+
+      .showreel {
+        gap: 28px;
+      }
+
+      .reel-frame {
+        min-height: 360px;
+      }
+
+      .section-head {
+        gap: 22px;
+        margin-bottom: 28px;
+      }
+
+      .about-grid {
+        gap: 36px;
+      }
+
+      .contact {
+        padding: 72px 18px;
+      }
+
+      .contact-links {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav-links a:not(:last-child) {
+        display: none;
+      }
+
+      h1 {
+        font-size: 52px;
+      }
+
+      .hero-copy {
+        font-size: 20px;
+      }
+
+      .reel-caption {
+        flex-direction: column;
+      }
+
+      .project-body {
+        padding: 20px;
+      }
+
+      .project-title {
+        font-size: 22px;
+      }
+
+      .project-desc {
+        min-height: auto;
+      }
+
+      .capability {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" aria-label="页面导航">
+    <nav class="nav">
+      <a class="brand" href="#top">Lu Yuhao</a>
+      <div class="nav-links">
+        <a href="#reel">Showreel</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow reveal">Motion Designer / Interface Animation / Visual Systems</p>
+        <h1 class="reveal">Designing motion with quiet precision.</h1>
+        <p class="hero-copy reveal">专注产品动效、系统级转场与品牌视频，用克制的节奏把界面、故事和感知连接起来。</p>
+        <div class="hero-meta reveal" aria-label="作品集概览">
+          <div class="meta-item">
+            <span class="meta-label">Focus</span>
+            <span class="meta-value">Product Motion</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Selected Work</span>
+            <span class="meta-value">2024 - 2026</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Based In</span>
+            <span class="meta-value">Suzhou / Remote</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showreel-band" id="reel">
+      <div class="showreel">
+        <div class="reel-frame reveal" role="img" aria-label="黑白极简风格的 showreel 视频占位画面">
+          <button class="play-button" type="button" aria-label="播放 showreel 占位按钮"><span></span></button>
+          <div class="reel-caption">
+            <span>Showreel 2026</span>
+            <span>00:58 / Motion System</span>
+          </div>
+        </div>
+        <div class="reel-info reveal">
+          <div>
+            <p class="section-kicker">Featured Reel</p>
+            <h2>System motion, edited for feeling.</h2>
+            <p class="body-large">这里可以替换成你的主作品视频：发布会镜头、OS 动效合集、图标动效或产品功能演示。</p>
+          </div>
+          <div class="reel-stats" aria-label="作品数据">
+            <div class="stat"><strong>36+</strong><span>Motion Shots</span></div>
+            <div class="stat"><strong>12</strong><span>Interface States</span></div>
+            <div class="stat"><strong>4K</strong><span>Preview Ready</span></div>
+            <div class="stat"><strong>0:58</strong><span>Hero Reel</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">Selected Work</p>
+            <h2>Motion studies for products, systems and launches.</h2>
+          </div>
+          <p class="body-large">每张卡片都可以替换为真实视频封面、项目说明和播放链接。现在先用黑白动态图形占位，保持整体高级感。</p>
+        </div>
+
+        <div class="work-grid">
+          <article class="work-card reveal">
+            <div class="thumb" style="--thumb-pattern: radial-gradient(circle at 38% 42%, #f4f4f4 0 8%, transparent 9%), radial-gradient(circle at 58% 52%, rgba(255,255,255,.38) 0 16%, transparent 17%), linear-gradient(135deg, #060606, #2c2c2f);">
+              <div class="thumb-meta"><span>01</span><span>00:36</span></div>
+            </div>
+            <div class="project-body">
+              <div class="project-topline"><span>Launch Film</span><span>2026</span></div>
+              <h3 class="project-title">Modular Phone Launch</h3>
+              <p class="project-desc">为模块化手机概念制作产品发布节奏，从结构拆解到功能亮点建立完整镜头语言。</p>
+              <div class="tag-row">
+                <span class="tag">Product Film</span>
+                <span class="tag">3D Motion</span>
+                <span class="tag">Edit</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card reveal">
+            <div class="thumb" style="--thumb-pattern: repeating-linear-gradient(90deg, rgba(255,255,255,.16) 0 1px, transparent 1px 34px), linear-gradient(135deg, #111, #050505 48%, #3a3a3d);">
+              <div class="thumb-meta"><span>02</span><span>01:12</span></div>
+            </div>
+            <div class="project-body">
+              <div class="project-topline"><span>System Motion</span><span>2026</span></div>
+              <h3 class="project-title">OS Interaction Set</h3>
+              <p class="project-desc">围绕锁屏、搜索、通知和功能态统一转场，建立更连贯的系统动效规范。</p>
+              <div class="tag-row">
+                <span class="tag">UI Motion</span>
+                <span class="tag">Prototype</span>
+                <span class="tag">Guideline</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card reveal">
+            <div class="thumb" style="--thumb-pattern: radial-gradient(circle at 50% 50%, transparent 0 18%, rgba(255,255,255,.2) 19% 20%, transparent 21%), radial-gradient(circle at 50% 50%, rgba(255,255,255,.12) 0 36%, transparent 37%), linear-gradient(160deg, #070707, #242426);">
+              <div class="thumb-meta"><span>03</span><span>00:24</span></div>
+            </div>
+            <div class="project-body">
+              <div class="project-topline"><span>Icon Motion</span><span>2025</span></div>
+              <h3 class="project-title">Phone Icon Sequence</h3>
+              <p class="project-desc">用极简几何路径重构电话图标动效，强调识别、弹性和完成态的清晰反馈。</p>
+              <div class="tag-row">
+                <span class="tag">Icon</span>
+                <span class="tag">Micro Interaction</span>
+                <span class="tag">After Effects</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card reveal">
+            <div class="thumb" style="--thumb-pattern: linear-gradient(120deg, transparent 0 22%, rgba(255,255,255,.18) 23% 24%, transparent 25% 48%, rgba(255,255,255,.28) 49% 50%, transparent 51%), linear-gradient(135deg, #020202, #202024 58%, #f5f5f5);">
+              <div class="thumb-meta"><span>04</span><span>00:42</span></div>
+            </div>
+            <div class="project-body">
+              <div class="project-topline"><span>Feature Demo</span><span>2025</span></div>
+              <h3 class="project-title">Privacy Mode Demo</h3>
+              <p class="project-desc">通过界面演示和镜头推进解释隐私模式，用低干扰动画让复杂功能变得可感知。</p>
+              <div class="tag-row">
+                <span class="tag">Feature Story</span>
+                <span class="tag">Interface</span>
+                <span class="tag">Demo</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="about-grid">
+        <p class="about-copy reveal">I build motion systems that make digital products feel clear, intentional and alive.</p>
+        <div class="capabilities reveal">
+          <div class="capability">
+            <span>01</span>
+            <strong>产品动效策略、节奏定义与系统化转场设计</strong>
+          </div>
+          <div class="capability">
+            <span>02</span>
+            <strong>发布会视觉、功能演示、品牌短片与项目包装</strong>
+          </div>
+          <div class="capability">
+            <span>03</span>
+            <strong>After Effects / Figma / 3D 资产协作 / 视频剪辑</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-inner">
+        <div class="reveal">
+          <p class="section-kicker">Contact</p>
+          <h2>Available for motion design, product films and interface animation.</h2>
+        </div>
+        <div class="contact-links reveal">
+          <a class="pill-link" href="mailto:hello@example.com">Email</a>
+          <a class="pill-link" href="#">Behance</a>
+          <a class="pill-link" href="#">Showreel</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+
+    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+
+    document.querySelector(".play-button").addEventListener("click", () => {
+      const caption = document.querySelector(".reel-caption span:last-child");
+      caption.textContent = "Replace with your showreel video";
+    });
+  </script>
+</body>
+</html>
